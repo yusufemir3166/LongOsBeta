@@ -1,6 +1,6 @@
 [%General]
 author=Ahmed ARIF
-comment=LiberNT Dark: LiberNT design language by Earzu Chan
+comment=LongOs Dark: LongOs desktop design by Earzu Chan
 menu_separator_height=9
 menu_blur_radius=8
 
@@ -48,7 +48,7 @@ text.margin.right=10
 min_height=32
 min_width=192
 
-[LiberNT:Menu]
+[LongOs:Menu]
 icon-gap=12
 item-radius=4
 
