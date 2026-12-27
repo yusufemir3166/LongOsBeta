@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="451" viewBox="0 0 400 451">
-<g id="topleft"><path d="M40,30 L10,30 A30,30 0 0 1 40,0 Z" fill="#141416" fill-opacity="0.6211"/><path d="M10,30 A30,30 0 0 1 40,0 L40,1 A30,30 0 0 0 10.0167,30 Z" fill="#ffffff" fill-opacity="0.2"/><path d="M10,30 A30,30 0 0 1 40,0 L40,1 A29,29 0 0 0 11,30 Z" fill="#ffffff" fill-opacity="0.102"/></g>
-<g id="topright"><path d="M44,30 L74,30 A30,30 0 0 0 44,0 Z" fill="#141416" fill-opacity="0.6211"/><path d="M44,0 A30,30 0 0 1 74,30 L73.9833,30 A30,30 0 0 0 44,1 Z" fill="#ffffff" fill-opacity="0.2"/><path d="M44,0 A30,30 0 0 1 74,30 L73,30 A29,29 0 0 0 44,1 Z" fill="#ffffff" fill-opacity="0.102"/></g>
-<g id="bottomleft"><path d="M40,34 L10,34 A30,30 0 0 0 40,64 Z" fill="#141416" fill-opacity="0.6211"/><path d="M40,64 A30,30 0 0 1 10,34 L11,34 A29,29 0 0 0 40,63 Z" fill="#ffffff" fill-opacity="0.102"/></g>
-<g id="bottomright"><path d="M44,34 L74,34 A30,30 0 0 1 44,64 Z" fill="#141416" fill-opacity="0.6211"/><path d="M74,34 A30,30 0 0 1 44,64 L44,63 A29,29 0 0 0 73,34 Z" fill="#ffffff" fill-opacity="0.102"/></g>
-<g id="top"><rect x="40" y="0" width="4" height="30" fill="#141416" fill-opacity="0.6211"/><rect x="40" y="0" width="4" height="1" fill="#ffffff" fill-opacity="0.2"/><rect x="40" y="0" width="4" height="1" fill="#ffffff" fill-opacity="0.102"/></g>
-<g id="bottom"><rect x="40" y="34" width="4" height="30" fill="#141416" fill-opacity="0.6211"/><rect x="40" y="63" width="4" height="1" fill="#ffffff" fill-opacity="0.102"/></g>
-<g id="left"><rect x="10" y="30" width="30" height="4" fill="#141416" fill-opacity="0.6211"/><rect x="10" y="30" width="1" height="4" fill="#ffffff" fill-opacity="0.102"/></g>
-<g id="right"><rect x="44" y="30" width="30" height="4" fill="#141416" fill-opacity="0.6211"/><rect x="73" y="30" width="1" height="4" fill="#ffffff" fill-opacity="0.102"/></g>
-<g id="center"><rect x="40" y="30" width="4" height="4" fill="#141416" fill-opacity="0.6211"/></g>
+<g id="topleft"><path d="M40,30 L10,30 A30,30 0 0 1 40,0 Z" fill="#101A2B" fill-opacity="0.6211"/><path d="M10,30 A30,30 0 0 1 40,0 L40,1 A30,30 0 0 0 10.0167,30 Z" fill="#ffffff" fill-opacity="0.2"/><path d="M10,30 A30,30 0 0 1 40,0 L40,1 A29,29 0 0 0 11,30 Z" fill="#ffffff" fill-opacity="0.102"/></g>
+<g id="topright"><path d="M44,30 L74,30 A30,30 0 0 0 44,0 Z" fill="#101A2B" fill-opacity="0.6211"/><path d="M44,0 A30,30 0 0 1 74,30 L73.9833,30 A30,30 0 0 0 44,1 Z" fill="#ffffff" fill-opacity="0.2"/><path d="M44,0 A30,30 0 0 1 74,30 L73,30 A29,29 0 0 0 44,1 Z" fill="#ffffff" fill-opacity="0.102"/></g>
+<g id="bottomleft"><path d="M40,34 L10,34 A30,30 0 0 0 40,64 Z" fill="#101A2B" fill-opacity="0.6211"/><path d="M40,64 A30,30 0 0 1 10,34 L11,34 A29,29 0 0 0 40,63 Z" fill="#ffffff" fill-opacity="0.102"/></g>
+<g id="bottomright"><path d="M44,34 L74,34 A30,30 0 0 1 44,64 Z" fill="#101A2B" fill-opacity="0.6211"/><path d="M74,34 A30,30 0 0 1 44,64 L44,63 A29,29 0 0 0 73,34 Z" fill="#ffffff" fill-opacity="0.102"/></g>
+<g id="top"><rect x="40" y="0" width="4" height="30" fill="#101A2B" fill-opacity="0.6211"/><rect x="40" y="0" width="4" height="1" fill="#ffffff" fill-opacity="0.2"/><rect x="40" y="0" width="4" height="1" fill="#ffffff" fill-opacity="0.102"/></g>
+<g id="bottom"><rect x="40" y="34" width="4" height="30" fill="#101A2B" fill-opacity="0.6211"/><rect x="40" y="63" width="4" height="1" fill="#ffffff" fill-opacity="0.102"/></g>
+<g id="left"><rect x="10" y="30" width="30" height="4" fill="#101A2B" fill-opacity="0.6211"/><rect x="10" y="30" width="1" height="4" fill="#ffffff" fill-opacity="0.102"/></g>
+<g id="right"><rect x="44" y="30" width="30" height="4" fill="#101A2B" fill-opacity="0.6211"/><rect x="73" y="30" width="1" height="4" fill="#ffffff" fill-opacity="0.102"/></g>
+<g id="center"><rect x="40" y="30" width="4" height="4" fill="#101A2B" fill-opacity="0.6211"/></g>
 <rect id="hint-top-margin" x="300" y="70" width="1" height="6" fill="none"/>
 <rect id="hint-bottom-margin" x="300" y="80" width="1" height="6" fill="none"/>
 <rect id="hint-left-margin" x="300" y="90" width="6" height="1" fill="none"/>
