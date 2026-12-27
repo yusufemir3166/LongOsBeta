@@ -1,4 +1,4 @@
-Colours of the LiberNT default package and where each comes from.
+Colours of the LongOs default package and where each comes from.
 SF = base/shell/shellframe/theme.cpp Theme::BuildPalette, dark, no KDE theme
 AC = shellframe AccentFromPalette/AccentShade, default profile without an AccentPalette
 MS = media/themes/Win8/win8.msstyles/textfiles/NormalNormal.INI, dark Liquid classes
