@@ -134,10 +134,6 @@ DisplayBootBitmap(VOID)
                                  DisplayInfo.Height / 2);
     }
 
-    InbvDrawResourceCentered(IDB_COPYRIGHT,
-                             DisplayInfo.Width / 2,
-                             DisplayInfo.Height - DisplayInfo.Height / 8);
-
     InbvSetTextColor(BV_COLOR_WHITE);
     InbvSetScrollRegion(0, 0, DisplayInfo.Width - 1, DisplayInfo.Height - 1);
 }
