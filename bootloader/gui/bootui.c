@@ -11,7 +11,6 @@
 #include FT_FREETYPE_H
 #include "bootui_font.h"
 #include "bootui_icons.h"
-#include "bootui_logo.h"
 
 #define BOOTUI_TEXT 0xF3F6F8
 #define BOOTUI_MUTED 0x9EABC3
@@ -335,19 +334,33 @@ static VOID
 BootUiLogo(ULONG Left, ULONG Top, ULONG Scale)
 {
     ULONG Width = 48 / Scale, Height = 42 / Scale;
-    ULONG X, Y;
+    ULONG X, Y, SX, SY, Color;
+    LONG DX, DY;
+
+    /* Draw the LongOs mark from original geometric shapes. */
     for (Y = 0; Y < Height; ++Y)
     {
         for (X = 0; X < Width; ++X)
         {
-            const UCHAR* Pixel = bootui_logo + (Y * Scale * 48 + X * Scale) * 4;
-            ULONG Color, Alpha = Pixel[3];
-            if (!Alpha)
-                continue;
-            Color = (min(255, Pixel[0] * 255 / Alpha) << 16) |
-                    (min(255, Pixel[1] * 255 / Alpha) << 8) |
-                    min(255, Pixel[2] * 255 / Alpha);
-            BootUiPixel(Left + X, Top + Y, Color, Alpha);
+            SX = X * Scale + Scale / 2 + 3;
+            SY = Y * Scale + Scale / 2;
+            Color = 0;
+
+            if ((SX >= 13 && SX < 20 && SY >= 9 && SY < 28) ||
+                (SX >= 13 && SX < 35 && SY >= 27 && SY < 34))
+                Color = (SX + SY > 45) ? 0x2878D8 : 0x35D0BA;
+            else if (SX >= 25 && SX < 35 && SY >= 9 && SY < 15)
+                Color = 0xF2F6FC;
+            else
+            {
+                DX = (LONG)SX - 35;
+                DY = (LONG)SY - 32;
+                if (DX * DX + DY * DY <= 5)
+                    Color = 0x35D0BA;
+            }
+
+            if (Color)
+                BootUiPixel(Left + X, Top + Y, Color, 255);
         }
     }
 }
