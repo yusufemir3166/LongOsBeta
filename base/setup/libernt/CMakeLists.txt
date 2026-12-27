@@ -28,6 +28,7 @@ list(APPEND SOURCE
 
 file(GLOB libernt_rc_deps res/*.*)
 list(APPEND libernt_rc_deps
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../shell/explorer/res/ico/100.ico
     ${REACTOS_SOURCE_DIR}/image/data/filesecurity.txt
     ${REACTOS_SOURCE_DIR}/image/data/componentfiles.txt)
 add_rc_deps(libernt.rc ${libernt_rc_deps})
