@@ -1067,15 +1067,15 @@ ReadInstalledLanguage(
         if (RegLoadKeyW(HKEY_USERS, L"LongOsSetupDetect", Copy) == ERROR_SUCCESS)
         {
             cbData = cchLocale * sizeof(WCHAR);
-            Found = RegGetValueW(HKEY_USERS, L"LiberNTSetupDetect\\Control Panel\\International", L"Locale",
+            Found = RegGetValueW(HKEY_USERS, L"LongOsSetupDetect\\Control Panel\\International", L"Locale",
                                  RRF_RT_REG_SZ, NULL, Locale, &cbData) == ERROR_SUCCESS;
             cbData = cchLayout * sizeof(WCHAR);
-            if (RegGetValueW(HKEY_USERS, L"LiberNTSetupDetect\\Keyboard Layout\\Preload", L"1",
+            if (RegGetValueW(HKEY_USERS, L"LongOsSetupDetect\\Keyboard Layout\\Preload", L"1",
                              RRF_RT_REG_SZ, NULL, Layout, &cbData) != ERROR_SUCCESS)
             {
                 *Layout = UNICODE_NULL;
             }
-            RegUnLoadKeyW(HKEY_USERS, L"LiberNTSetupDetect");
+            RegUnLoadKeyW(HKEY_USERS, L"LongOsSetupDetect");
         }
         RtlAdjustPrivilege(SE_BACKUP_PRIVILEGE, Backup, FALSE, &Backup);
         RtlAdjustPrivilege(SE_RESTORE_PRIVILEGE, Restore, FALSE, &Restore);
