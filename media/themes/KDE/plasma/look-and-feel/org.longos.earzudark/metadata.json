@@ -8,8 +8,8 @@
             }
         ],
         "Category": "",
-        "Description": "LiberNT design language by Earzu Chan",
-        "Id": "org.libernt.earzudark",
+        "Description": "Earzu design language by Earzu Chan, adapted for LongOs",
+        "Id": "org.longos.earzudark",
         "License": "GPL-2.0-or-later",
         "Name": "Earzu Dark",
         "Version": "26.11",
