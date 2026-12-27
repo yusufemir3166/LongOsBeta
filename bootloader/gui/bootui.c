@@ -11,7 +11,6 @@
 #include FT_FREETYPE_H
 #include "bootui_font.h"
 #include "bootui_icons.h"
-#include "bootui_logo.h"
 
 #define BOOTUI_TEXT 0xF3F6F8
 #define BOOTUI_MUTED 0x9EABC3
@@ -329,27 +328,6 @@ BootUiDrawErrors(ULONG Height)
     Count = DebugGetErrorLines(Lines, RTL_NUMBER_OF(Lines));
     for (Index = 0; Index < Count && 8 + (Index + 1) * (Size + 6) <= Height; ++Index)
         BootUiText(8, 8 + Index * (Size + 6), Lines[Index], Size, 0xFF8A80, BootUiWidth - 16, MAXULONG);
-}
-
-static VOID
-BootUiLogo(ULONG Left, ULONG Top, ULONG Scale)
-{
-    ULONG Width = 48 / Scale, Height = 42 / Scale;
-    ULONG X, Y;
-    for (Y = 0; Y < Height; ++Y)
-    {
-        for (X = 0; X < Width; ++X)
-        {
-            const UCHAR* Pixel = bootui_logo + (Y * Scale * 48 + X * Scale) * 4;
-            ULONG Color, Alpha = Pixel[3];
-            if (!Alpha)
-                continue;
-            Color = (min(255, Pixel[0] * 255 / Alpha) << 16) |
-                    (min(255, Pixel[1] * 255 / Alpha) << 8) |
-                    min(255, Pixel[2] * 255 / Alpha);
-            BootUiPixel(Left + X, Top + Y, Color, Alpha);
-        }
-    }
 }
 
 static VOID
