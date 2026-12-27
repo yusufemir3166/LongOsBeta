@@ -1,5 +1,5 @@
 /*
- * PROJECT:     LiberNT Explorer
+ * PROJECT:     LongOs Desktop Shell
  * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
  * PURPOSE:     Access to the theme engine that draws the active Plasma style
  * COPYRIGHT:   Copyright 2026 Ahmed ARIF <arif.ing@outlook.com>
