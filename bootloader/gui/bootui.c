@@ -15,7 +15,7 @@
 
 #define BOOTUI_TEXT 0xF3F6F8
 #define BOOTUI_MUTED 0x9EABC3
-#define BOOTUI_ACCENT 0x7AAAF0
+#define BOOTUI_ACCENT 0x35D0BA /* LongOs teal */
 #define BOOTUI_PANEL 0x101A2B
 #define BOOTUI_GLYPH_ARENA (512 * 1024)
 #define BOOTUI_PANE_GAP 24
@@ -356,14 +356,14 @@ static VOID
 BootUiBrand(VOID)
 {
     ULONG Scale = BootUiHeight < 600 ? 2 : 1;
-    ULONG Width = 48 / Scale, Height = 42 / Scale;
     ULONG Size = BootUiHeight < 600 ? 20 : 26;
-    ULONG TextWidth = BootUiTextWidth("LiberNT", Size, MAXULONG);
-    ULONG Left = (BootUiWidth - Width - 14 - TextWidth) / 2;
+    ULONG TextWidth = BootUiTextWidth("LongOs", Size, MAXULONG);
+    ULONG Left = (BootUiWidth - TextWidth) / 2;
     ULONG Top = BootUiHeight < 600 ? 12 : 28;
-    BootUiLogo(Left, Top, Scale);
-    BootUiText(Left + Width + 14, Top + (Height - min(Height, Size)) / 2 - 1,
-               "LiberNT", Size, BOOTUI_TEXT, TextWidth, MAXULONG);
+
+    /* Native LongOs wordmark; never display the upstream LiberNT logo asset. */
+    BootUiText(Left, Top + (42 - min(42, Size)) / 2 - 1,
+               "LongOs", Size, BOOTUI_TEXT, TextWidth, MAXULONG);
 }
 
 static VOID
@@ -974,8 +974,8 @@ BootUiRenderMenu(PUI_MENU_INFO Menu, LONG TimeOut, BOOLEAN CanEscape, BOOTUI_MEN
             Icon = 2;
         if (Menu->MenuItemIcons && Menu->MenuItemIcons[I] == UiMenuIconLiberNT)
         {
-            BootUiLogo(Left + 20, Y + (RowHeight - 21) / 2, 2);
-            TextInset = 64;
+            /* Keep upstream icon metadata from injecting the old brand mark. */
+            TextInset = 20;
         }
         else if (Menu->MenuItemIcons && Menu->MenuItemIcons[I] == UiMenuIconImage &&
                  UiMenuImages && UiMenuImages[I])
