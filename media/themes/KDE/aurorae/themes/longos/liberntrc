@@ -27,12 +27,12 @@ PaddingTop=0
 PaddingRight=0
 PaddingBottom=0
 
-[LiberNT:Glass]
+[LongOs:Glass]
 blur=20
 saturation=1.25
 tint=20,20,22
 opacity=0.619608
 
-[LiberNT:ChromeBar]
+[LongOs:ChromeBar]
 BarHeight=48
 ButtonHeight=32
