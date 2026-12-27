@@ -212,7 +212,7 @@ jobs:
       with:
         api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
         organization-id: f185561b-ee66-4213-8c8b-b9501e59785f
-        project-slug: LiberNT
+        project-slug: LongOs
         signing-policy-slug: test-signing
         artifact-configuration-slug: initial
         github-artifact-id: ${{steps.unsigned.outputs.artifact-id}}
@@ -286,7 +286,7 @@ jobs:
 
     - name: Name the CD image
       if: ${{ env.LIVE_CD == 'true' && env.BUILD_TYPE != 'debug' }}
-      run: ln -f ${{steps.configure.outputs.outdir}}/LiberNT.iso ${{steps.configure.outputs.outdir}}/LongOs-${{steps.images.outputs.tag}}.iso
+      run: ln -f ${{steps.configure.outputs.outdir}}/LongOs.iso ${{steps.configure.outputs.outdir}}/LongOs-${{steps.images.outputs.tag}}.iso
 
     - name: Upload the CD image
       if: ${{ env.LIVE_CD == 'true' && env.BUILD_TYPE != 'debug' && env.CCACHE_SEED != 'true' }}
@@ -298,7 +298,7 @@ jobs:
     # The CI server tests the Debug disk image of every architecture; the website's browser demo runs the i386 Release one
     - name: Prepare LongOs disk image name
       if: ${{ (env.LIVE_CD != 'true' || env.BUILD_TYPE == 'debug' || matrix.arch == 'i386') && env.CCACHE_SEED != 'true' }}
-      run: cp ${{steps.configure.outputs.outdir}}/LiberNT.img ${{steps.configure.outputs.outdir}}/LongOs.img
+      run: cp ${{steps.configure.outputs.outdir}}/LongOs.img ${{steps.configure.outputs.outdir}}/LongOs.img
 
     - name: Upload LongOs disk image
       if: ${{ (env.LIVE_CD != 'true' || env.BUILD_TYPE == 'debug' || matrix.arch == 'i386') && env.CCACHE_SEED != 'true' }}
@@ -446,7 +446,7 @@ jobs:
       shell: bash
       run: |
         ISO=${{steps.configure.outputs.outdir}}/LongOs-msvc-${{matrix.arch}}-${GITHUB_SHA::11}.iso
-        mv ${{steps.configure.outputs.outdir}}/LiberNT.iso "$ISO"
+        mv ${{steps.configure.outputs.outdir}}/LongOs.iso "$ISO"
         echo "path=$ISO" >> "$GITHUB_OUTPUT"
 
     - name: Upload the CD image
