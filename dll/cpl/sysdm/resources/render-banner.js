@@ -4,7 +4,7 @@ const path = require('path');
 const { Resvg } = require('@resvg/resvg-js');
 const { PNG } = require('pngjs');
 
-const source = fs.readFileSync(path.join(__dirname, 'reactos-banner.svg'), 'utf8');
+const source = fs.readFileSync(path.join(__dirname, 'longos-banner.svg'), 'utf8');
 // Keep the current resource size and fit the SVG without changing its aspect ratio.
 const svg = source.replace(/<svg\b[^>]*>/, tag => tag
     .replace(/\bwidth="[^"]*"/, 'width="320"')
@@ -60,5 +60,5 @@ function bitmap(mask)
     return result;
 }
 
-fs.writeFileSync(path.join(__dirname, 'rosbitmap.bmp'), bitmap(false));
-fs.writeFileSync(path.join(__dirname, 'rosbitmap_mask.bmp'), bitmap(true));
+fs.writeFileSync(path.join(__dirname, 'longos-banner.bmp'), bitmap(false));
+fs.writeFileSync(path.join(__dirname, 'longos-banner-mask.bmp'), bitmap(true));
