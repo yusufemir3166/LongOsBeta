@@ -164,15 +164,13 @@ target_include_directories(bootntfs PRIVATE
     ${REACTOS_SOURCE_DIR}/sdk/lib/fslib/ntfslib_new/src/format)
 add_dependencies(bootntfs bugcodes xdk psdk)
 
-foreach(_asset font mono icons logo)
+foreach(_asset font mono icons)
     if(_asset STREQUAL "font")
         set(_asset_source ${REACTOS_SOURCE_DIR}/media/fonts/selawk.ttf)
     elseif(_asset STREQUAL "mono")
         set(_asset_source ${REACTOS_SOURCE_DIR}/media/fonts/lucon.ttf)
-    elseif(_asset STREQUAL "icons")
-        set(_asset_source ${CMAKE_CURRENT_SOURCE_DIR}/gui/assets/icons.alpha)
     else()
-        set(_asset_source ${CMAKE_CURRENT_SOURCE_DIR}/gui/assets/logo.rgba)
+        set(_asset_source ${CMAKE_CURRENT_SOURCE_DIR}/gui/assets/icons.alpha)
     endif()
     add_custom_command(
         OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/bootui_${_asset}.c ${CMAKE_CURRENT_BINARY_DIR}/bootui_${_asset}.h
