@@ -204,7 +204,7 @@ VOID StartMenu2_GetFlyoutPalette(OUT SM2_FLYOUT_PALETTE *pPal)
     pPal->HotFill = pBase->HotFill;
     pPal->HotBorder = pBase->HotBorder;
     pPal->Border = pBase->Border;
-    pPal->AccentBg = GetSysColor(COLOR_HIGHLIGHT);
+    pPal->AccentBg = RGB(53, 208, 186); /* LongOs teal */
     pPal->AccentText = RGB(255, 255, 255);
     if (bDark)
     {
@@ -273,7 +273,7 @@ VOID StartMenu2_GetEarzuPalette(OUT SM2_EARZU_PALETTE *pPal)
         Back = g_SM2Pal.LeftBg;
         Text = g_SM2Pal.LeftText;
     }
-    pPal->Accent = GetSysColor(COLOR_HIGHLIGHT);
+    pPal->Accent = RGB(53, 208, 186); /* LongOs teal */
     pPal->OnAccent = RGB(255, 255, 255);
     if (Engine && Plasma)
     {
