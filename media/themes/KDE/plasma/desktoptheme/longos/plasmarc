@@ -16,8 +16,8 @@ tint-l0=0.1921
 tint-l1=0.1921
 tint-a0=0.6211
 tint-a1=0.6211
-tint-chroma=0.004
-tint-hue=286.02
+tint-chroma=0.14
+tint-hue=171.0
 
 [LongOs:Animation]
 window-open-scale=0.94
