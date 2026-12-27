@@ -780,7 +780,7 @@ add_custom_command(
     OUTPUT ${_preinstall_boot_partition_file}
     COMMAND ${CMAKE_COMMAND} -E rm -f ${_preinstall_boot_partition_file}
     COMMAND native-fatten ${_preinstall_boot_partition_file}
-        -format ${_preinstall_boot_partition_sectors} ${_preinstall_boot_partition_fs} LIBERNTBOOT
+        -format ${_preinstall_boot_partition_sectors} ${_preinstall_boot_partition_fs} LONGOSBOOT
         ${_preinstall_boot_partition_options}
         ${_preinstall_boot_partition_files}
     DEPENDS ${_preinstall_partition_deps} ${_preinstall_boot_partition_inputs}
