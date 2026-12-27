@@ -1,7 +1,7 @@
 /*
  * PROJECT:     LongOs sound scheme
  * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
- * PURPOSE:     Generates the LongOs system sounds: cc -O2 -o libernt_sounds libernt_sounds.c -lm; ./libernt_sounds <dir>
+ * PURPOSE:     Generates the LongOs system sounds: cc -O2 -o longos_sounds longos_sounds.c -lm; ./longos_sounds <dir>
  * COPYRIGHT:   Copyright 2026 LiberNT
  */
 
@@ -371,14 +371,14 @@ int main(int argc, char **argv)
     bell(&b, "D6", 0.00, 0.50, 0.10, 0.45, 0.32);
     bell(&b, "G6", 0.09, 0.55, 0.12, 0.55, 0.32);
     reverb(&b, 0.10, 0.6);
-    write_wav(dir, "LiberNT_Default.wav", &b, ALERT);
+    write_wav(dir, "LongOs_Default.wav", &b, ALERT);
     buf_free(&b);
 
     b = buf_new(1.0);
     bell(&b, "B5", 0.00, 0.35, 0.12, 0.42, 0.32);
     bell(&b, "G6", 0.00, 0.45, 0.12, 0.58, 0.32);
     reverb(&b, 0.10, 0.6);
-    write_wav(dir, "LiberNT_Ding.wav", &b, ALERT);
+    write_wav(dir, "LongOs_Ding.wav", &b, ALERT);
     buf_free(&b);
 
     b = buf_new(1.2);
@@ -386,7 +386,7 @@ int main(int argc, char **argv)
     bell(&b, "D6", 0.02, 0.45, 0.10, 0.45, 0.32);
     bell(&b, "B5", 0.14, 0.40, 0.12, 0.55, 0.32);
     reverb(&b, 0.10, 0.6);
-    write_wav(dir, "LiberNT_Balloon.wav", &b, ALERT);
+    write_wav(dir, "LongOs_Balloon.wav", &b, ALERT);
     buf_free(&b);
 
     b = buf_new(1.2);
@@ -394,7 +394,7 @@ int main(int argc, char **argv)
     bell(&b, "B5", 0.08, 0.45, 0.10, 0.50, 0.32);
     bell(&b, "D6", 0.16, 0.50, 0.13, 0.60, 0.32);
     reverb(&b, 0.10, 0.6);
-    write_wav(dir, "LiberNT_Notify.wav", &b, ALERT);
+    write_wav(dir, "LongOs_Notify.wav", &b, ALERT);
     buf_free(&b);
 
     b = buf_new(1.2);
@@ -402,7 +402,7 @@ int main(int argc, char **argv)
     bell(&b, "A5", 0.00, 0.50, 0.10, 0.45, 0.32);
     bell(&b, "D6", 0.14, 0.55, 0.13, 0.55, 0.32);
     reverb(&b, 0.10, 0.6);
-    write_wav(dir, "LiberNT_Exclamation.wav", &b, ALERT);
+    write_wav(dir, "LongOs_Exclamation.wav", &b, ALERT);
     buf_free(&b);
 
     b = buf_new(1.3);
@@ -410,7 +410,7 @@ int main(int argc, char **argv)
     bell(&b, "B5", 0.00, 0.50, 0.11, 0.50, 0.32);
     bell(&b, "E5", 0.13, 0.55, 0.16, 0.50, 0.32);
     reverb(&b, 0.10, 0.6);
-    write_wav(dir, "LiberNT_Critical_Stop.wav", &b, ALERT);
+    write_wav(dir, "LongOs_Critical_Stop.wav", &b, ALERT);
     buf_free(&b);
 
     b = buf_new(1.2);
@@ -418,7 +418,7 @@ int main(int argc, char **argv)
     bell(&b, "G5", 0.00, 0.45, 0.10, 0.45, 0.32);
     bell(&b, "D6", 0.12, 0.50, 0.13, 0.55, 0.32);
     reverb(&b, 0.10, 0.6);
-    write_wav(dir, "LiberNT_Hardware_Insert.wav", &b, ALERT);
+    write_wav(dir, "LongOs_Hardware_Insert.wav", &b, ALERT);
     buf_free(&b);
 
     b = buf_new(1.2);
@@ -426,7 +426,7 @@ int main(int argc, char **argv)
     bell(&b, "D6", 0.00, 0.45, 0.10, 0.55, 0.32);
     bell(&b, "G5", 0.12, 0.50, 0.13, 0.45, 0.32);
     reverb(&b, 0.10, 0.6);
-    write_wav(dir, "LiberNT_Hardware_Remove.wav", &b, ALERT);
+    write_wav(dir, "LongOs_Hardware_Remove.wav", &b, ALERT);
     buf_free(&b);
 
     b = buf_new(1.4);
@@ -435,7 +435,7 @@ int main(int argc, char **argv)
     bell(&b, "B5", 0.11, 0.45, 0.09, 0.50, 0.32);
     bell(&b, "E5", 0.22, 0.50, 0.14, 0.45, 0.32);
     reverb(&b, 0.10, 0.6);
-    write_wav(dir, "LiberNT_Hardware_Fail.wav", &b, ALERT);
+    write_wav(dir, "LongOs_Hardware_Fail.wav", &b, ALERT);
     buf_free(&b);
 
     b = buf_new(1.4);
@@ -443,7 +443,7 @@ int main(int argc, char **argv)
     bell(&b, "D5", 0.00, 0.50, 0.11, 0.45, 0.32);
     bell(&b, "D5", 0.32, 0.50, 0.13, 0.55, 0.32);
     reverb(&b, 0.10, 0.6);
-    write_wav(dir, "LiberNT_Battery_Low.wav", &b, ALERT);
+    write_wav(dir, "LongOs_Battery_Low.wav", &b, ALERT);
     buf_free(&b);
 
     b = buf_new(1.6);
@@ -452,7 +452,7 @@ int main(int argc, char **argv)
     bell(&b, "A5", 0.20, 0.50, 0.08, 0.55, 0.32);
     bell(&b, "E5", 0.40, 0.55, 0.14, 0.50, 0.32);
     reverb(&b, 0.10, 0.6);
-    write_wav(dir, "LiberNT_Battery_Critical.wav", &b, ALERT);
+    write_wav(dir, "LongOs_Battery_Critical.wav", &b, ALERT);
     buf_free(&b);
 
     b = buf_new(1.2);
@@ -461,45 +461,45 @@ int main(int argc, char **argv)
     bell(&b, "D6", 0.14, 0.40, 0.10, 0.53, 0.32);
     bell(&b, "G6", 0.21, 0.45, 0.13, 0.60, 0.32);
     reverb(&b, 0.10, 0.6);
-    write_wav(dir, "LiberNT_Print_Complete.wav", &b, ALERT);
+    write_wav(dir, "LongOs_Print_Complete.wav", &b, ALERT);
     buf_free(&b);
 
     b = buf_new(1.2);
     sweep(&b, 0.0, 0.45, 0.60, 3000, 300);
     bell(&b, "G4", 0.28, 0.35, 0.12, 0.50, 0.32);
     reverb(&b, 0.10, 0.6);
-    write_wav(dir, "LiberNT_Recycle.wav", &b, ALERT);
+    write_wav(dir, "LongOs_Recycle.wav", &b, ALERT);
     buf_free(&b);
 
     b = buf_new(2.4);
     pad(&b, N("G2", "D3", "G3", "B3", "D4", "A4", "F#5"), 0.0, 0.80, 1.0, 0.20, 0.30, 1000, NULL);
     pad(&b, N("G2", "G3", "C4", "E4", "G4", "D5", "B5"), 0.7, 0.80, 1.0, 0.30, 0.45, 850, NULL);
     reverb(&b, 0.14, 0.7);
-    write_wav(dir, "LiberNT_LogOff.wav", &b, -14.0, 0.0, 55.0);
+    write_wav(dir, "LongOs_LogOff.wav", &b, -14.0, 0.0, 55.0);
     buf_free(&b);
 
     b = buf_new(0.6);
     pad(&b, N("G4", "D5"), 0.0, 0.18, 0.6, 0.02, 0.15, 1400, (const char *[]){"D4", "A4"});
     reverb(&b, 0.12, 0.6);
-    write_wav(dir, "LiberNT_Minimize.wav", &b, -28.0, -16.0, 55.0);
+    write_wav(dir, "LongOs_Minimize.wav", &b, -28.0, -16.0, 55.0);
     buf_free(&b);
 
     b = buf_new(0.6);
     pad(&b, N("D4", "A4"), 0.0, 0.18, 0.6, 0.02, 0.15, 1400, (const char *[]){"G4", "D5"});
     reverb(&b, 0.12, 0.6);
-    write_wav(dir, "LiberNT_Restore.wav", &b, -28.0, -15.0, 55.0);
+    write_wav(dir, "LongOs_Restore.wav", &b, -28.0, -15.0, 55.0);
     buf_free(&b);
 
     b = buf_new(0.5);
     bell(&b, "G6", 0.0, 0.5, 0.06, 0.5, 0.15);
     reverb(&b, 0.10, 0.5);
-    write_wav(dir, "LiberNT_Menu_Command.wav", &b, -28.0, -19.0, 55.0);
+    write_wav(dir, "LongOs_Menu_Command.wav", &b, -28.0, -19.0, 55.0);
     buf_free(&b);
 
     b = buf_new(0.4);
     bell(&b, "D7", 0.0, 0.5, 0.025, 0.5, 0.1);
     reverb(&b, 0.08, 0.4);
-    write_wav(dir, "LiberNT_Navigation.wav", &b, -70.0, -18.0, 55.0);
+    write_wav(dir, "LongOs_Navigation.wav", &b, -70.0, -18.0, 55.0);
     buf_free(&b);
     return 0;
 }
