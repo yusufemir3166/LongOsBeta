@@ -139,8 +139,8 @@ cmdenvvar(envvar_systemdrive "SystemDrive" TRUE)
 cmdenvvar(envvar_archdir     "PROCESSOR_ARCHITECTURE:x86=I386" TRUE)
 add_livecd_shortcut("Install LongOs"
     "shell:system\\cmd.exe"
-    CMDLINE_ARGS "/D /E:ON /C \"start ${envvar_systemdrive}\\${envvar_archdir}\\libernt.exe\""
-    ICON "${envvar_systemdrive}\\${ARCH}\\libernt.exe"
+    CMDLINE_ARGS "/D /E:ON /C \"start ${envvar_systemdrive}\\${envvar_archdir}\\LongOsSetup.exe\""
+    ICON "${envvar_systemdrive}\\${ARCH}\\LongOsSetup.exe"
     MINIMIZE
     DESTINATION "${dir_allusers_desktop}")
 add_livecd_shortcut("Finish Setup"
