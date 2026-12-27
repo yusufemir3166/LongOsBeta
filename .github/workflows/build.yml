@@ -298,7 +298,7 @@ jobs:
     # The CI server tests the Debug disk image of every architecture; the website's browser demo runs the i386 Release one
     - name: Prepare LongOs disk image name
       if: ${{ (env.LIVE_CD != 'true' || env.BUILD_TYPE == 'debug' || matrix.arch == 'i386') && env.CCACHE_SEED != 'true' }}
-      run: cp ${{steps.configure.outputs.outdir}}/LongOs.img ${{steps.configure.outputs.outdir}}/LongOs.img
+      run: test -s ${{steps.configure.outputs.outdir}}/LongOs.img
 
     - name: Upload LongOs disk image
       if: ${{ (env.LIVE_CD != 'true' || env.BUILD_TYPE == 'debug' || matrix.arch == 'i386') && env.CCACHE_SEED != 'true' }}
