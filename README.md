@@ -119,7 +119,7 @@ The quickest way to try LongOs is the preinstalled disk:
 
 In a virtual machine, attach the intact `.iso` file to the virtual CD/DVD drive and boot from it. On a PC, boot from media created from the ISO. Follow the instructions of **LongOs Setup**.
 
-The preinstalled disk also carries LongOs Setup. Run `C:\<architecture>\libernt.exe`, for example `C:\arm64\libernt.exe`, to install LongOs on another disk from the running system.
+The preinstalled disk also carries LongOs Setup. Run `C:\<architecture>\LongOsSetup.exe`, for example `C:\arm64\LongOsSetup.exe`, to install LongOs on another disk from the running system.
 
 > [!CAUTION]
 > Setup can delete and format partitions. Back up anything important on the target disk before you install.
