@@ -264,7 +264,7 @@ function(image_list_command _image _var)
         -DOUTPUT=${CMAKE_CURRENT_BINARY_DIR}/${_image}.effective.lst
         -DSYSTEM_DIR=Windows
         -DINVENTORY=${CMAKE_CURRENT_BINARY_DIR}/${_image}.files
-        "-DINVENTORY_HEADER=LiberNT ${KERNEL_VERSION} ${KERNEL_VERSION_BUILD}-${REVISION}"
+        "-DINVENTORY_HEADER=LongOs ${KERNEL_VERSION} ${KERNEL_VERSION_BUILD}-${REVISION}"
         -DINVENTORY_BUILD=${LIBERNT_BUILD_NUMBER}
         -DINVENTORY_IMAGE=${_image}
         -P ${REACTOS_SOURCE_DIR}/sdk/cmake/optional_files.cmake)
@@ -800,7 +800,7 @@ add_custom_command(
         ${_preinstall_system_partition_sectors}
         ${_preinstall_system_partition_start}
         ${_preinstall_ntfs_sectors_per_cluster}
-        LiberNT
+        LongOs
     COMMAND native-ntfsimg
         --short-names
         --addfiles
@@ -841,14 +841,14 @@ add_dependencies(liberntimg preinstall_partition)
 
 set(LIBERNT_RAM_IMAGE_FREE_MB 512 CACHE STRING
     "Free space in MB added to the payload of the RAM disk image system partition (liberntramimg)")
-set(_preinstall_ram_image_file ${REACTOS_BINARY_DIR}/LiberNT-ram.img)
+set(_preinstall_ram_image_file ${REACTOS_BINARY_DIR}/LongOs-ram.img)
 set(_preinstall_ram_partition_file ${CMAKE_CURRENT_BINARY_DIR}/partition.ram.ntfs)
 if(TARGET native-ntfsimg)
     set(_preinstall_ram_ntfsimg $<TARGET_FILE:native-ntfsimg>)
 else()
     set(_preinstall_ram_ntfsimg native-ntfsimg)
 endif()
-string(UUID _ram_disk NAMESPACE 354fa6e5-5e45-49af-91bf-1fd2754e470a NAME "LiberNT RAM disk image" TYPE SHA1)
+string(UUID _ram_disk NAMESPACE 354fa6e5-5e45-49af-91bf-1fd2754e470a NAME "LongOs RAM disk image" TYPE SHA1)
 string(SUBSTRING "${_ram_disk}" 0 8 _ram_signature)
 add_custom_target(liberntramimg
     COMMAND ${CMAKE_COMMAND} -E rm -f ${_preinstall_ram_image_file} ${_preinstall_ram_partition_file}
@@ -859,7 +859,7 @@ add_custom_target(liberntramimg
         -DHIDDEN_SECTORS=${_preinstall_system_partition_start}
         -DSECTORS_PER_CLUSTER=${_preinstall_ntfs_sectors_per_cluster}
         -DFREE_MB=${LIBERNT_RAM_IMAGE_FREE_MB}
-        -DLABEL=LiberNT
+        -DLABEL=LongOs
         -P ${REACTOS_SOURCE_DIR}/sdk/cmake/format_ram_partition.cmake
     COMMAND native-ntfsimg
         --short-names
@@ -900,7 +900,7 @@ if(STARFIVE_JH7110_SUPPORT)
     add_custom_target(jh7110sdimg
         COMMAND ${CMAKE_COMMAND} -E rm -f ${_jh7110_boot_partition_file} ${_jh7110_sd_image_file}
         COMMAND native-fatten ${_jh7110_boot_partition_file}
-            -format ${STARFIVE_JH7110_BOOT_SECTORS} fat32 LIBERNTSD
+            -format ${STARFIVE_JH7110_BOOT_SECTORS} fat32 LONGOSSD
             -add ${STARFIVE_JH7110_BOOT_SCRIPT} boot.scr
             -add ${STARFIVE_JH7110_BOOT_SCRIPT_SOURCE} boot.cmd
         COMMAND native-mkdiskimg
@@ -931,24 +931,24 @@ endif()
 if(NINTENDO_SWITCH_SUPPORT)
     set(_switch_media_dir ${REACTOS_BINARY_DIR}/bootloader/image/mediawim)
     set(_switch_partition_file ${CMAKE_CURRENT_BINARY_DIR}/switch-sd.fat)
-    set(_switch_sd_image_file ${REACTOS_BINARY_DIR}/LiberNT-switch-sd.img)
+    set(_switch_sd_image_file ${REACTOS_BINARY_DIR}/LongOs-switch-sd.img)
     add_custom_target(switchsdimg
         COMMAND ${CMAKE_COMMAND} -E rm -f ${_switch_partition_file} ${_switch_sd_image_file}
         COMMAND native-fatten ${_switch_partition_file}
-            -format ${NINTENDO_SWITCH_SD_SECTORS} fat32 LIBERNT
+            -format ${NINTENDO_SWITCH_SD_SECTORS} fat32 LONGOS
             -mkdir bootloader
             -mkdir bootloader/ini
             -mkdir switchroot
-            -mkdir switchroot/libernt
+            -mkdir switchroot/longos
             -mkdir EFI
             -mkdir EFI/BOOT
             -mkdir EFI/LongOs
             -mkdir EFI/LongOs/Boot
             -add ${NINTENDO_SWITCH_HEKATE_INI} bootloader/ini/libernt.ini
-            -add ${NINTENDO_SWITCH_BL33} switchroot/libernt/bl33.bin
-            -add ${NINTENDO_SWITCH_BOOT_SCRIPT} switchroot/libernt/boot.scr
-            -add ${NINTENDO_SWITCH_BOOT_SCRIPT_SOURCE} switchroot/libernt/boot.cmd
-            -add ${NINTENDO_SWITCH_README} switchroot/libernt/README.txt
+            -add ${NINTENDO_SWITCH_BL33} switchroot/longos/bl33.bin
+            -add ${NINTENDO_SWITCH_BOOT_SCRIPT} switchroot/longos/boot.scr
+            -add ${NINTENDO_SWITCH_BOOT_SCRIPT_SOURCE} switchroot/longos/boot.cmd
+            -add ${NINTENDO_SWITCH_README} switchroot/longos/README.txt
             -add $<TARGET_FILE:bootmgfw> EFI/BOOT/BOOTAA64.EFI
             -add $<TARGET_FILE:winload> EFI/LongOs/Boot/winload.efi
             -add ${_switch_media_dir}/BCD EFI/LongOs/Boot/BCD
@@ -990,7 +990,7 @@ add_custom_command(
         ${_preinstall_vhd_partition_sectors}
         ${_preinstall_system_partition_start}
         ${_preinstall_ntfs_sectors_per_cluster}
-        LiberNT
+        LongOs
     COMMAND native-ntfsimg
         --short-names
         --addfiles
@@ -1025,8 +1025,8 @@ if(DEFINED EFI_PLATFORM_ID)
         # A USB drive holding a file copy of this medium starts efi/boot with no access to efisys.bin.
         add_cd_file(TARGET bootloader${_uefi_media_store}bcd
                     FILE ${REACTOS_BINARY_DIR}/bootloader/image/${_uefi_media_store}/BCD
-                    DESTINATION efi/LiberNT/Boot NO_CAB NAME_ON_CD BCD FOR bootcd)
-        add_cd_file(TARGET winload DESTINATION efi/LiberNT/Boot NO_CAB NAME_ON_CD winload.efi FOR bootcd)
+                    DESTINATION efi/LongOs/Boot NO_CAB NAME_ON_CD BCD FOR bootcd)
+        add_cd_file(TARGET winload DESTINATION efi/LongOs/Boot NO_CAB NAME_ON_CD winload.efi FOR bootcd)
     endif()
     if(BOOTLOADER_UEFI AND (ARCH STREQUAL "i386" OR ARCH STREQUAL "amd64") AND NOT MSVC)
         add_cd_file(TARGET bootmgrbios FILE ${REACTOS_BINARY_DIR}/bootloader/bootmgr_media DESTINATION root NO_CAB NAME_ON_CD bootmgr FOR bootcd)
