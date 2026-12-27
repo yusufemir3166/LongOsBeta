@@ -10,7 +10,7 @@ LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
 #define REACTOS_STR_ORIGINAL_FILENAME "winlogon.exe"
 #include <libernt/version.rc>
 
-IDI_WINLOGON ICON "res/winlogon.ico"
+IDI_WINLOGON ICON "../../shell/explorer/res/ico/100.ico"
 
 /* UTF-8 */
 #pragma code_page(65001)
