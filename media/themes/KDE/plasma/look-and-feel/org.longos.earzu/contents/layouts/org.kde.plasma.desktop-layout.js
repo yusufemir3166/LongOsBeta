@@ -4,7 +4,7 @@ dock.alignment = "center"
 dock.lengthMode = "fit"
 dock.height = 60
 dock.hiding = "none"
-dock.addWidget("org.libernt.earzu.start")
+dock.addWidget("org.kde.plasma.kickoff")
 dock.addWidget("org.kde.plasma.icontasks")
 
 var tray = new Panel
