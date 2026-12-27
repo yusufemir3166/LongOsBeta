@@ -16,7 +16,9 @@ LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
 /* Original LongOs application icon, shared with the desktop shell. */
 IDI_MAIN        ICON "../../shell/explorer/res/ico/100.ico"
 
-/* No inherited LiberNT/ReactOS logo or watermark bitmaps. */
+/* LongOs finish-page wordmark and alpha mask. The old watermark is intentionally omitted. */
+IDB_LOGO        BITMAP "../../dll/cpl/sysdm/resources/longos-banner.bmp"
+IDB_LOGOMASK    BITMAP "../../dll/cpl/sysdm/resources/longos-banner-mask.bmp"
 
 CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "setup.exe.manifest"
 
