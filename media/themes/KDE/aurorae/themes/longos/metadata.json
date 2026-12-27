@@ -8,10 +8,10 @@
             }
         ],
         "Category": "",
-        "Description": "LiberNT default window decoration",
-        "Id": "libernt",
+        "Description": "LongOs default window decoration",
+        "Id": "longos",
         "License": "GPL-2.0-or-later",
-        "Name": "Earzu Dark 2",
+        "Name": "LongOs Dark",
         "Version": "26.11"
     }
 }
