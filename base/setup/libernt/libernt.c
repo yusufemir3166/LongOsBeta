@@ -804,7 +804,7 @@ PrepareAndDoCopyThread(
         if (pSetupData->bUpgrade)
         {
             Error = HostSetBootManagerFirst(pSetupData->bWindowsFirst);
-            DPRINT1("%S Boot Manager starts first: %lu\n", pSetupData->bWindowsFirst ? L"Windows" : L"LiberNT", Error);
+            DPRINT1("%S Boot Manager starts first: %lu\n", pSetupData->bWindowsFirst ? L"Windows" : L"LongOs", Error);
         }
     }
 
@@ -1064,18 +1064,18 @@ ReadInstalledLanguage(
     {
         RtlAdjustPrivilege(SE_RESTORE_PRIVILEGE, TRUE, FALSE, &Restore);
         RtlAdjustPrivilege(SE_BACKUP_PRIVILEGE, TRUE, FALSE, &Backup);
-        if (RegLoadKeyW(HKEY_USERS, L"LiberNTSetupDetect", Copy) == ERROR_SUCCESS)
+        if (RegLoadKeyW(HKEY_USERS, L"LongOsSetupDetect", Copy) == ERROR_SUCCESS)
         {
             cbData = cchLocale * sizeof(WCHAR);
-            Found = RegGetValueW(HKEY_USERS, L"LiberNTSetupDetect\\Control Panel\\International", L"Locale",
+            Found = RegGetValueW(HKEY_USERS, L"LongOsSetupDetect\\Control Panel\\International", L"Locale",
                                  RRF_RT_REG_SZ, NULL, Locale, &cbData) == ERROR_SUCCESS;
             cbData = cchLayout * sizeof(WCHAR);
-            if (RegGetValueW(HKEY_USERS, L"LiberNTSetupDetect\\Keyboard Layout\\Preload", L"1",
+            if (RegGetValueW(HKEY_USERS, L"LongOsSetupDetect\\Keyboard Layout\\Preload", L"1",
                              RRF_RT_REG_SZ, NULL, Layout, &cbData) != ERROR_SUCCESS)
             {
                 *Layout = UNICODE_NULL;
             }
-            RegUnLoadKeyW(HKEY_USERS, L"LiberNTSetupDetect");
+            RegUnLoadKeyW(HKEY_USERS, L"LongOsSetupDetect");
         }
         RtlAdjustPrivilege(SE_BACKUP_PRIVILEGE, Backup, FALSE, &Backup);
         RtlAdjustPrivilege(SE_RESTORE_PRIVILEGE, Restore, FALSE, &Restore);
@@ -1486,7 +1486,7 @@ wWinMain(
         return (int)Error;
     }
 
-    /* TODO: upgrade the running installation from the image instead of sending the user to LiberNT Update */
+    /* TODO: upgrade the running installation from the image instead of sending the user to LongOs Update */
     if (IsStartedFromImageRoot())
     {
         SetupMessage(NULL, TD_INFORMATION_ICON, TDCBF_CLOSE_BUTTON, IDCLOSE, NULL,
@@ -1517,13 +1517,13 @@ wWinMain(
 
     if ((SetupData.bUpgradeOnly || SetupData.USetupData.Upgrade) && FindUpgradeTargets(&SetupData) == 0)
     {
-        DPRINT1("No LiberNT installation to upgrade\n");
+        DPRINT1("No LongOs installation to upgrade\n");
         FinishSetup(&SetupData.USetupData);
         return ERROR_NOT_FOUND;
     }
     if (SetupData.bUnattend && SetupData.USetupData.Upgrade && !SelectUnattendedUpgrade(&SetupData))
     {
-        DPRINT1("The LiberNT installation cannot be upgraded unattended\n");
+        DPRINT1("The LongOs installation cannot be upgraded unattended\n");
         FinishSetup(&SetupData.USetupData);
         return ERROR_NOT_READY;
     }
