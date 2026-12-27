@@ -64,7 +64,7 @@ enum
     KO_TIMER_ANIM = 1
 };
 
-static const UINT g_uKoSettingsPoint = RegisterWindowMessageW(L"LiberNT.Launcher.SettingsPoint");
+static const UINT g_uKoSettingsPoint = RegisterWindowMessageW(L"LongOs.Launcher.SettingsPoint");
 
 struct KOENTRY
 {
