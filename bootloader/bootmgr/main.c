@@ -626,7 +626,7 @@ BmCountLiberNTStart(
     }
     if (Starts >= BM_FAILED_STARTS && Startup->Profile == 0 && !Entry->EditedOptions && !BmIsNetworkUpdateEntry(Entry))
     {
-        FwPrint(L"\r\nLiberNT did not finish starting the last %lu times; starting Safe mode.\r\n", Starts);
+        FwPrint(L"\r\nLongOs did not finish starting the last %lu times; starting Safe mode.\r\n", Starts);
         if (FwDebugEnabled)
             DbgPrint("Boot manager: %lu unfinished starts of %ls, starting Safe mode\n", Starts, Entry->Description);
         *Recovery = *Startup;
@@ -1085,7 +1085,7 @@ BlMain(VOID)
     ULONG Size, Default = 0, DefaultTool = MAXULONG, Sequence, i;
     LONG Timeout;
 
-    FwDebugAnnounce("LiberNT Boot Manager", TRUE);
+    FwDebugAnnounce("LongOs Boot Manager", TRUE);
     Store = BmReadStore(BmStorePath, RTL_NUMBER_OF(BmStorePath), &Size);
 
     RtlStringCchCopyW(BmTitle, RTL_NUMBER_OF(BmTitle), BM_DEFAULT_TITLE);
@@ -1100,7 +1100,7 @@ BlMain(VOID)
             BcdGetBoolean(&BootMgr, BcdLibraryBoolean_DebuggerEnabled, &Debug) && Debug)
         {
             FwDebugEnable();
-            FwDebugAnnounce("LiberNT Boot Manager", TRUE);
+            FwDebugAnnounce("LongOs Boot Manager", TRUE);
         }
 
         BmStore = Store;
