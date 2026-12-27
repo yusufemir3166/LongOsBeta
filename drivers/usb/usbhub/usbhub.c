@@ -1990,7 +1990,13 @@ USBH_SyncPowerOnPort(IN PUSBHUB_FDO_EXTENSION HubExtension,
     }
 
     RequestType.B = 0;
-    RequestType.Recipient = BMREQUEST_TO_DEVICE;
+    /*
+     * PORT_POWER is a port feature.  Class requests for a hub port must use
+     * the Other recipient (bmRequestType recipient = 3), not the hub-device
+     * recipient.  Addressing the hub device here leaves downstream ports
+     * unpowered or causes the hub to reject the request during enumeration.
+     */
+    RequestType.Recipient = BMREQUEST_TO_OTHER;
     RequestType.Type = BMREQUEST_CLASS;
     RequestType.Dir = BMREQUEST_HOST_TO_DEVICE;
 
@@ -2061,7 +2067,10 @@ USBH_SyncDisablePort(IN PUSBHUB_FDO_EXTENSION HubExtension,
     PortData = &HubExtension->PortData[Port - 1];
 
     RequestType.B = 0;
-    RequestType.Recipient = BMREQUEST_TO_DEVICE;
+    /*
+     * PORT_ENABLE is also a per-port feature and must target the hub port.
+     */
+    RequestType.Recipient = BMREQUEST_TO_OTHER;
     RequestType.Type = BMREQUEST_CLASS;
     RequestType.Dir = BMREQUEST_HOST_TO_DEVICE;
 
