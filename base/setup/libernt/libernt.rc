@@ -13,9 +13,10 @@
 
 LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
 
-/* LongOs setup intentionally does not embed the retired LiberNT/ReactOS artwork.
-   The setup UI uses its LongOs title and native controls until the new artwork
-   resources are generated and wired into the resource pipeline. */
+/* Original LongOs application icon, shared with the desktop shell. */
+IDI_MAIN        ICON "../../shell/explorer/res/ico/100.ico"
+
+/* No inherited LiberNT/ReactOS logo or watermark bitmaps. */
 
 CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "libernt.exe.manifest"
 
