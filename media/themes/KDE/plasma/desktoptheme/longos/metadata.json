@@ -1,0 +1,17 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Ahmed ARIF",
+                "Email": "arif.ing@outlook.com"
+            }
+        ],
+        "Category": "",
+        "Description": "LongOs Nightfall desktop theme with a deep graphite surface and teal accents",
+        "Id": "longos",
+        "License": "GPL-2.0-or-later",
+        "Name": "LongOs Nightfall",
+        "Version": "26.11"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
