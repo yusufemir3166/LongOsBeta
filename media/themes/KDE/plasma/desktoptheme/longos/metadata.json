@@ -7,10 +7,10 @@
             }
         ],
         "Category": "",
-        "Description": "LongOs Nightfall desktop theme with a deep graphite surface and teal accents",
-        "Id": "longos",
+        "Description": "LiberNT default: the Earzu structure in the LiberNT dark palette",
+        "Id": "libernt",
         "License": "GPL-2.0-or-later",
-        "Name": "LongOs Nightfall",
+        "Name": "Earzu Dark 2",
         "Version": "26.11"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
