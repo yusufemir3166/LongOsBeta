@@ -1,4 +1,4 @@
-/* Render the supplied SVG artwork for Explorer's WIC image pipeline. */
+/* Render the original LongOs SVG artwork for Explorer's WIC image pipeline. */
 const fs = require('fs');
 const path = require('path');
 const { Resvg } = require('@resvg/resvg-js');
