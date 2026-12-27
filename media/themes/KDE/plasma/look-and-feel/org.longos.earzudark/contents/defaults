@@ -1,5 +1,5 @@
 [kdeglobals][General]
-AccentColor=0,113,224
+AccentColor=53,208,186
 ColorScheme=EarzuDark
 font=Segoe UI Variable Text,10
 
@@ -16,5 +16,5 @@ name=earzu-dark
 library=org.kde.kwin.aurorae
 theme=__aurorae__svg__earzu-dark
 
-[LiberNT:Accent]
-Dark=121,186,255
+[LongOs:Accent]
+Dark=53,208,186
