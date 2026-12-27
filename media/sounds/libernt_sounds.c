@@ -1,7 +1,7 @@
 /*
- * PROJECT:     LiberNT sound scheme
+ * PROJECT:     LongOs sound scheme
  * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
- * PURPOSE:     Generates the LiberNT system sounds: cc -O2 -o libernt_sounds libernt_sounds.c -lm; ./libernt_sounds <dir>
+ * PURPOSE:     Generates the LongOs system sounds: cc -O2 -o libernt_sounds libernt_sounds.c -lm; ./libernt_sounds <dir>
  * COPYRIGHT:   Copyright 2026 LiberNT
  */
 
