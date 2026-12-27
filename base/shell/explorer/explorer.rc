@@ -6,7 +6,7 @@
 #include "res/startmenuitem.rc"
 #include "res/quicklinks.rc"
 
-#define REACTOS_STR_FILE_DESCRIPTION  "LiberNT Explorer"
+#define REACTOS_STR_FILE_DESCRIPTION  "LongOs Desktop Shell"
 #define REACTOS_STR_INTERNAL_NAME     "explorer"
 #define REACTOS_STR_ORIGINAL_FILENAME "explorer.exe"
 #include <libernt/version.rc>
@@ -142,7 +142,7 @@ CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "explorer.exe.manifest"
 STRINGTABLE
 BEGIN
     //IDS_HELP_COMMAND "helpctr.exe>-FromStartHelp"
-    IDS_HELP_COMMAND "https://libernt.com/"
+    IDS_HELP_COMMAND "https://github.com/yusufemir3166/LongOsBeta"
 END
 
 IDA_TASKBAR  ACCELERATORS
