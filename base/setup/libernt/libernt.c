@@ -804,7 +804,7 @@ PrepareAndDoCopyThread(
         if (pSetupData->bUpgrade)
         {
             Error = HostSetBootManagerFirst(pSetupData->bWindowsFirst);
-            DPRINT1("%S Boot Manager starts first: %lu\n", pSetupData->bWindowsFirst ? L"Windows" : L"LiberNT", Error);
+            DPRINT1("%S Boot Manager starts first: %lu\n", pSetupData->bWindowsFirst ? L"Windows" : L"LongOs", Error);
         }
     }
 
@@ -1064,18 +1064,18 @@ ReadInstalledLanguage(
     {
         RtlAdjustPrivilege(SE_RESTORE_PRIVILEGE, TRUE, FALSE, &Restore);
         RtlAdjustPrivilege(SE_BACKUP_PRIVILEGE, TRUE, FALSE, &Backup);
-        if (RegLoadKeyW(HKEY_USERS, L"LiberNTSetupDetect", Copy) == ERROR_SUCCESS)
+        if (RegLoadKeyW(HKEY_USERS, L"LongOsSetupDetect", Copy) == ERROR_SUCCESS)
         {
             cbData = cchLocale * sizeof(WCHAR);
-            Found = RegGetValueW(HKEY_USERS, L"LiberNTSetupDetect\\Control Panel\\International", L"Locale",
+            Found = RegGetValueW(HKEY_USERS, L"LongOsSetupDetect\\Control Panel\\International", L"Locale",
                                  RRF_RT_REG_SZ, NULL, Locale, &cbData) == ERROR_SUCCESS;
             cbData = cchLayout * sizeof(WCHAR);
-            if (RegGetValueW(HKEY_USERS, L"LiberNTSetupDetect\\Keyboard Layout\\Preload", L"1",
+            if (RegGetValueW(HKEY_USERS, L"LongOsSetupDetect\\Keyboard Layout\\Preload", L"1",
                              RRF_RT_REG_SZ, NULL, Layout, &cbData) != ERROR_SUCCESS)
             {
                 *Layout = UNICODE_NULL;
             }
-            RegUnLoadKeyW(HKEY_USERS, L"LiberNTSetupDetect");
+            RegUnLoadKeyW(HKEY_USERS, L"LongOsSetupDetect");
         }
         RtlAdjustPrivilege(SE_BACKUP_PRIVILEGE, Backup, FALSE, &Backup);
         RtlAdjustPrivilege(SE_RESTORE_PRIVILEGE, Restore, FALSE, &Restore);
@@ -1414,9 +1414,9 @@ IsSetupAlreadyRunning(
     HANDLE hMutex;
     HWND hWnd;
 
-    hMutex = CreateMutexW(NULL, FALSE, L"Global\\__LiberNT_Setup__");
+    hMutex = CreateMutexW(NULL, FALSE, L"Global\\__LongOs_Setup__");
     if (!hMutex && GetLastError() == ERROR_PATH_NOT_FOUND)
-        hMutex = CreateMutexW(NULL, FALSE, L"__LiberNT_Setup__");
+        hMutex = CreateMutexW(NULL, FALSE, L"__LongOs_Setup__");
     if (!hMutex || GetLastError() != ERROR_ALREADY_EXISTS)
         return FALSE;
 

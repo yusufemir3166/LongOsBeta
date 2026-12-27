@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "KWin/Decoration",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Ahmed ARIF",
+                "Email": "arif.ing@outlook.com"
+            }
+        ],
+        "Category": "",
+        "Description": "LongOs default window decoration",
+        "Id": "longos",
+        "License": "GPL-2.0-or-later",
+        "Name": "LongOs Dark",
+        "Version": "26.11"
+    }
+}

@@ -1,5 +1,5 @@
 /*
- * PROJECT:     LiberNT Kernel
+ * PROJECT:     LongOs Kernel
  * LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
  * PURPOSE:     What the screen shows while the system comes up and goes down
  * COPYRIGHT:   Copyright 2026 Ahmed ARIF <arif.ing@outlook.com>
@@ -133,10 +133,6 @@ DisplayBootBitmap(VOID)
                                  DisplayInfo.Width / 2,
                                  DisplayInfo.Height / 2);
     }
-
-    InbvDrawResourceCentered(IDB_COPYRIGHT,
-                             DisplayInfo.Width / 2,
-                             DisplayInfo.Height - DisplayInfo.Height / 8);
 
     InbvSetTextColor(BV_COLOR_WHITE);
     InbvSetScrollRegion(0, 0, DisplayInfo.Width - 1, DisplayInfo.Height - 1);

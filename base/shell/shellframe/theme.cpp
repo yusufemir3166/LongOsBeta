@@ -1,5 +1,5 @@
 /*
- * PROJECT:     LiberNT Shell Frame
+ * PROJECT:     LongOs Shell Frame
  * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
  * PURPOSE:     Light and dark palettes, accent color, DPI and fonts
  * COPYRIGHT:   Copyright 2026 Ahmed ARIF <arif.ing@outlook.com>
@@ -42,13 +42,13 @@ AccentShade(int index, COLORREF fallback)
 COLORREF
 AccentFromPalette(BOOL dark)
 {
-    return dark ? AccentShade(1, RGB(121, 186, 255)) : AccentShade(4, RGB(0, 96, 190));
+    return dark ? AccentShade(1, RGB(89, 224, 207)) : AccentShade(4, RGB(0, 150, 136));
 }
 
 COLORREF
 SystemAccent(BOOL dark)
 {
-    return dark ? AccentShade(1, RGB(121, 186, 255)) : AccentShade(3, RGB(0, 113, 224));
+    return dark ? AccentShade(1, RGB(89, 224, 207)) : AccentShade(3, RGB(0, 150, 136));
 }
 
 COLORREF
@@ -303,7 +303,7 @@ Theme::BuildPalette()
     }
     c.Accent = AccentFromPalette(IsDark());
     c.AccentText = IsDark() ? black : white;
-    c.Link = IsDark() ? AccentShade(0, RGB(179, 212, 246)) : AccentShade(5, RGB(0, 62, 123));
+    c.Link = IsDark() ? AccentShade(0, RGB(166, 245, 235)) : AccentShade(5, RGB(0, 96, 88));
     c.CloseHover = RGB(0xC4, 0x2B, 0x1C);
     c.CloseText = white;
 

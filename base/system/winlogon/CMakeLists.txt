@@ -24,7 +24,8 @@ list(APPEND SOURCE
     ${CMAKE_CURRENT_BINARY_DIR}/winreg_s.c
     ${CMAKE_CURRENT_BINARY_DIR}/plugplay_c.c)
 
-add_rc_deps(winlogon.rc ${CMAKE_CURRENT_SOURCE_DIR}/res/winlogon.ico)
+add_rc_deps(winlogon.rc
+    ${REACTOS_SOURCE_DIR}/base/shell/explorer/res/ico/100.ico ${CMAKE_CURRENT_SOURCE_DIR}/res/winlogon.ico)
 add_executable(winlogon ${SOURCE} winlogon.rc)
 target_link_libraries(winlogon wine win32ksys ${PSEH_LIB})
 set_module_type(winlogon win32gui)

@@ -1,5 +1,5 @@
 /*
- * PROJECT:     LiberNT Kernel
+ * PROJECT:     LongOs Kernel
  * LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
  * PURPOSE:     UEFI GOP-specific boot UI helpers
  * COPYRIGHT:   Copyright 2026 Ahmed ARIF (arif.ing@outlook.com)
@@ -40,9 +40,9 @@
 #define INBV_LOGO_BAR_LENGTH        7000
 #define INBV_LOGO_LOOP_CYCLE_MS     2500
 #define INBV_LOGO_MAX_RECTS         8
-#define INBV_LOGO_RED               0xE0
-#define INBV_LOGO_GREEN             0xE0
-#define INBV_LOGO_BLUE              0xE0
+#define INBV_LOGO_RED               0x35
+#define INBV_LOGO_GREEN             0xD0
+#define INBV_LOGO_BLUE              0xBA
 
 typedef struct _INBV_GOP_RECT
 {
@@ -1363,7 +1363,7 @@ InbvGopHandleBootBitmap(VOID)
 
     if (!WordmarkDrawn)
     {
-        static const CHAR LoadingMsg[] = "ReactOS";
+        static const CHAR LoadingMsg[] = "LongOs";
         ULONG CharW;
         ULONG msgPx;
         ULONG x;

@@ -1,7 +1,12 @@
-# LiberNT brand assets
+# Retired LiberNT brand asset notice
 
-The files in this directory are the LiberNT logo, mark and banner. They are **not** licensed under the GNU GPL that covers the LiberNT source code.
+The former LiberNT logo, mark and banner artwork has been removed from this
+LongOs development branch and is not included in LongOs builds.
+
+Those upstream brand assets were not covered by the source-code GPL. Their
+copyright and usage restrictions remain with their original owner:
 
 Copyright © Ahmed ARIF. All rights reserved.
 
-They may be used only as the [brand policy](../../../TRADEMARK.md) allows: unchanged, to refer to this project or to redistribute an official build. Redrawing, recolouring, overlaying or otherwise adapting them, and shipping them in a modified build, needs written permission.
+This notice is retained as provenance and to make clear that removing the
+artwork does not transfer ownership or grant permission to reuse it.

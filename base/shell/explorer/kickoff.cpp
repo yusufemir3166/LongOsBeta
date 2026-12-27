@@ -1,5 +1,5 @@
 /*
- * PROJECT:     LiberNT Explorer
+ * PROJECT:     LongOs Desktop Shell
  * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
  * PURPOSE:     Application launcher laid out like the Plasma Kickoff launcher, drawn from the active Plasma style
  * COPYRIGHT:   Copyright 2026 Ahmed ARIF <arif.ing@outlook.com>
@@ -64,7 +64,7 @@ enum
     KO_TIMER_ANIM = 1
 };
 
-static const UINT g_uKoSettingsPoint = RegisterWindowMessageW(L"LiberNT.Launcher.SettingsPoint");
+static const UINT g_uKoSettingsPoint = RegisterWindowMessageW(L"LongOs.Launcher.SettingsPoint");
 
 struct KOENTRY
 {
@@ -1160,7 +1160,7 @@ public:
 
             if (!GetComputerNameW(szHost, &cchHost))
                 szHost[0] = 0;
-            StringCchPrintfW(szInfo, _countof(szInfo), L"%s@%s (LiberNT)", m_Data.UserName ? m_Data.UserName : L"",
+            StringCchPrintfW(szInfo, _countof(szInfo), L"%s@%s (LongOs)", m_Data.UserName ? m_Data.UserName : L"",
                              szHost);
             DrawText2(hdc, szInfo, m_rcName, Ink, m_hFont, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
         }

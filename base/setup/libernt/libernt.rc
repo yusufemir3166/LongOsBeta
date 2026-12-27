@@ -6,22 +6,21 @@
 
 #ifndef REACTOS_STR_FILE_DESCRIPTION
 #define REACTOS_STR_FILE_DESCRIPTION    "LongOs Setup"
-#define REACTOS_STR_INTERNAL_NAME       "libernt"
-#define REACTOS_STR_ORIGINAL_FILENAME   "libernt.exe"
+#define REACTOS_STR_INTERNAL_NAME       "LongOsSetup"
+#define REACTOS_STR_ORIGINAL_FILENAME   "setup.exe"
 #endif
 #include <libernt/version.rc>
 
 LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
 
-/* Icons */
-IDI_MAIN        ICON "res/libernt.ico"
+/* Original LongOs application icon, shared with the desktop shell. */
+IDI_MAIN        ICON "../../shell/explorer/res/ico/100.ico"
 
-/* Bitmaps */
-IDB_WATERMARK   BITMAP "res/watermark.bmp"
-IDB_LOGO        BITMAP "../../system/userinit/res/rosbitmap.bmp"
-IDB_LOGOMASK    BITMAP "../../system/userinit/res/rosbitmap_mask.bmp"
+/* LongOs finish-page wordmark and alpha mask. The old watermark is intentionally omitted. */
+IDB_LOGO        BITMAP "../../dll/cpl/sysdm/resources/longos-banner.bmp"
+IDB_LOGOMASK    BITMAP "../../dll/cpl/sysdm/resources/longos-banner-mask.bmp"
 
-CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "libernt.exe.manifest"
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "setup.exe.manifest"
 
 /* The file security of the preinstalled image */
 IDR_FILESECURITY RCDATA "../../../image/data/filesecurity.txt"

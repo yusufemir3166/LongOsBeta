@@ -28,8 +28,9 @@ list(APPEND SOURCE
 
 file(GLOB libernt_rc_deps res/*.*)
 list(APPEND libernt_rc_deps
-    ${REACTOS_SOURCE_DIR}/base/system/userinit/res/rosbitmap.bmp
-    ${REACTOS_SOURCE_DIR}/base/system/userinit/res/rosbitmap_mask.bmp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../shell/explorer/res/ico/100.ico
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../dll/cpl/sysdm/resources/longos-banner.bmp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../dll/cpl/sysdm/resources/longos-banner-mask.bmp
     ${REACTOS_SOURCE_DIR}/image/data/filesecurity.txt
     ${REACTOS_SOURCE_DIR}/image/data/componentfiles.txt)
 add_rc_deps(libernt.rc ${libernt_rc_deps})

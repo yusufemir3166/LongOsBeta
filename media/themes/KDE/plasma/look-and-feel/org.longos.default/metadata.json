@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Ahmed ARIF",
+                "Email": "arif.ing@outlook.com"
+            }
+        ],
+        "Category": "",
+        "Description": "LongOs default desktop layout with the LongOs dark palette",
+        "Id": "org.longos.default",
+        "License": "GPL-2.0-or-later",
+        "Name": "LongOs Dark",
+        "Version": "26.11"
+    },
+    "X-Plasma-APIVersion": "2"
+}

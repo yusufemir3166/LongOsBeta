@@ -261,7 +261,7 @@ BEGIN
     IDS_INSTALL_STEP_FAILED "%s\n이 단계가 상태 코드 0x%08lx로 실패했습니다."
     IDS_FORMAT_FAILED "%s 파티션을 %s 형식으로 포맷하지 못했습니다.\n%s"
     IDS_CHECK_FAILED "%s에서 복구할 수 없는 오류를 발견했습니다(상태 0x%08lx). 설치를 계속합니다."
-    IDS_SETUPLIB_MISSING "%s 파일을 로드할 수 없습니다. system32 폴더와 txtsetup.sif가 있는 폴더에서 libernt.exe를 실행하세요."
+    IDS_SETUPLIB_MISSING "%s 파일을 로드할 수 없습니다. system32 폴더와 txtsetup.sif가 있는 폴더에서 setup.exe를 실행하세요."
     IDS_SETUP_ON_LIBERNT "LongOs is running on this computer. To install LongOs, start the computer from the LongOs image. To upgrade this installation, use LongOs Update."
 END
 

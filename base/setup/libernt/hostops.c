@@ -399,7 +399,7 @@ FindLiberNTCallback(
     {
         LoadStringW(GetModuleHandleW(NULL), IDS_UPGRADE_EARLIER, Search->Versions[Search->Count], HOST_VERSION_CHARS);
     }
-    HostLog(L"LiberNT found on %s: %s", DeviceName, Search->Versions[Search->Count]);
+    HostLog(L"LongOs found on %s: %s", DeviceName, Search->Versions[Search->Count]);
     return ++Search->Count < Search->MaxCount;
 }
 
@@ -1744,9 +1744,9 @@ HostGetBootManagerOrder(
         LiberNT = LiberNT || Manager == HostBootLiberNT;
     }
     *WindowsFirst = First == HostBootWindows;
-    HostLog(L"Boot order: Windows Boot Manager %s, LiberNT Boot Manager %s, %s first",
+    HostLog(L"Boot order: Windows Boot Manager %s, LongOs Boot Manager %s, %s first",
             Windows ? L"present" : L"absent", LiberNT ? L"present" : L"absent",
-            First == HostBootWindows ? L"Windows" : First == HostBootLiberNT ? L"LiberNT" : L"none");
+            First == HostBootWindows ? L"Windows" : First == HostBootLiberNT ? L"LongOs" : L"none");
     return Windows && LiberNT;
 }
 

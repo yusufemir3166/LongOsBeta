@@ -593,7 +593,7 @@ NotifyLogon(VOID)
 }
 
 /*
- * Expands the path for the ReactOS Installer "reactos.exe".
+ * Expands the path for the LongOs installer "setup.exe".
  */
 static BOOL
 ExpandInstallerPath(
@@ -701,7 +701,7 @@ ExpandInstallerPath(
 
     /*
      * We failed. Try to find the installer from either the current
-     * ReactOS installation directory, or from our current directory.
+     * LongOs installation directory, or from our current directory.
      */
     *lpInstallerPath = UNICODE_NULL;
     /* Alternatively one can use SharedUserData->NtSystemRoot */
@@ -790,7 +790,7 @@ wWinMain(IN HINSTANCE hInst,
         NotifyLogon();
 
     if (bIsLiveCD)
-        StartInstaller(L"libernt.exe");
+        StartInstaller(L"setup.exe");
 
     return 0;
 }

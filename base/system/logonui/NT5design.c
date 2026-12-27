@@ -72,9 +72,9 @@ NT5_DrawLogoffIcon(HDC hdcMem)
     BITMAP bitmap;
     HDC hTempDC;
 
-    /* Load the XP logo */
+    /* Load the LongOs identity banner */
     hBitmap = (HBITMAP)LoadImageW(g_pInfo->hInstance,
-                                  MAKEINTRESOURCEW(IDB_MAIN_ROS_LOGO),
+                                  MAKEINTRESOURCEW(IDB_MAIN_LONGOS_LOGO),
                                   IMAGE_BITMAP,
                                   0,
                                   0,
@@ -125,7 +125,7 @@ VOID
 NT5_CreateLogoffScreen(LPWSTR lpText,
                        HDC hdcMem)
 {
-    /* Draw the reactos logo */
+    /* Draw the LongOs identity banner */
     NT5_DrawLogoffIcon(hdcMem);
 
     /* Draw the first text string */

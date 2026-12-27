@@ -174,7 +174,7 @@ bootloader_bcd_store(${CMAKE_CURRENT_BINARY_DIR})
 add_custom_command(
     OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/esp.fat
     COMMAND native-fatten ${CMAKE_CURRENT_BINARY_DIR}/esp.fat
-        -format ${BOOTLOADER_ESP_SECTORS} fat32 LIBERNT
+        -format ${BOOTLOADER_ESP_SECTORS} fat32 LONGOS
         -mkdir EFI
         -mkdir EFI/BOOT
         -mkdir EFI/LiberNT
@@ -203,7 +203,7 @@ add_custom_target(bootloaderimg
         -start ${BOOTLOADER_SYSTEM_START}
         -guid ebd0a0a2-b9e5-4433-87c0-68b6b72699c7
         -id ${BOOTLOADER_SYSTEM_ID}
-        -name LiberNT
+        -name LongOs
     DEPENDS native-mkdiskimg ${CMAKE_CURRENT_BINARY_DIR}/esp.fat preinstall_partition
     VERBATIM)
 
@@ -269,7 +269,7 @@ function(bootloader_media _target _directory _image)
             -P ${CMAKE_CURRENT_SOURCE_DIR}/medialist.cmake
         COMMAND native-mkisofs -quiet -o ${_image}
             -iso-level 4 -relaxed-filenames
-            -publisher "LiberNT Project" -preparer "LiberNT Project" -volid LiberNT -volset LiberNT
+            -publisher "LongOs Project" -preparer "LongOs Project" -volid LONGOS -volset LONGOS
             ${_bios_boot_options}
             -eltorito-platform efi -eltorito-boot efi/efisys.bin -no-emul-boot
             -hide boot.catalog

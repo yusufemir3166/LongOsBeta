@@ -9,7 +9,7 @@
 
 #include "precomp.h"
 
-#define REACTOS_STR_FILE_DESCRIPTION  "LiberNT On Screen Keyboard"
+#define REACTOS_STR_FILE_DESCRIPTION  "LongOs On-Screen Keyboard"
 #define REACTOS_STR_INTERNAL_NAME     "osk"
 #define REACTOS_STR_ORIGINAL_FILENAME "osk.exe"
 
@@ -23,7 +23,7 @@ IDI_TAB       ICON "res/tab.ico"
 IDI_CAPS_LOCK ICON "res/caps_lock.ico"
 IDI_RETURN    ICON "res/return.ico"
 IDI_SHIFT     ICON "res/shift.ico"
-IDI_REACTOS   ICON "res/reactos.ico"
+IDI_REACTOS   ICON "res/longos.ico"
 IDI_MENU      ICON "res/menu.ico"
 IDI_HOME      ICON "res/home.ico"
 IDI_PG_UP     ICON "res/pg_up.ico"
