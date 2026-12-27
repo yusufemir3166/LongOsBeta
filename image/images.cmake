@@ -58,10 +58,10 @@ if(DEFINED EFI_PLATFORM_ID AND EXISTS "${REACTOS_SOURCE_DIR}/bootloader/arch/${A
         set(_uefi_media_store media)
     endif()
     set(_uefi_loader_files
-        -mkdir EFI/LiberNT
-        -mkdir EFI/LiberNT/Boot
-        -add $<TARGET_FILE:winload> EFI/LiberNT/Boot/winload.efi
-        -add ${REACTOS_BINARY_DIR}/bootloader/image/${_uefi_media_store}/BCD EFI/LiberNT/Boot/BCD)
+        -mkdir EFI/LongOs
+        -mkdir EFI/LongOs/Boot
+        -add $<TARGET_FILE:winload> EFI/LongOs/Boot/winload.efi
+        -add ${REACTOS_BINARY_DIR}/bootloader/image/${_uefi_media_store}/BCD EFI/LongOs/Boot/BCD)
     set(_uefi_loader_deps bootmgfw winload bootloader${_uefi_media_store}bcd)
     set(_efisys_sectors 16384)
     set_property(GLOBAL PROPERTY BOOTLOADER_UEFI TRUE)
@@ -148,8 +148,8 @@ endif()
 file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/bootfiles.sort ${ISO_SORT_FILE_DATA})
 
 # ISO image identifier names
-set(ISO_MANUFACTURER "LiberNT Project") # For both the publisher and the preparer
-set(ISO_VOLNAME      "LiberNT")         # For both the Volume ID and the Volume set ID
+set(ISO_MANUFACTURER "LongOs Project") # For both the publisher and the preparer
+set(ISO_VOLNAME      "LongOs")         # For both the Volume ID and the Volume set ID
 
 # ISO image options
 # Preserve Windows DLL names such as avformat-62.dll in the primary ISO directory.
@@ -184,7 +184,7 @@ endif()
 set(BOOTCD_HYBRID_DEPENDS)
 set(BOOTCD_HYBRID_COMMAND)
 if(DEFINED EFI_PLATFORM_ID)
-    string(UUID _bootcd_disk NAMESPACE 354fa6e5-5e45-49af-91bf-1fd2754e470a NAME "LiberNT boot CD" TYPE SHA1)
+    string(UUID _bootcd_disk NAMESPACE 354fa6e5-5e45-49af-91bf-1fd2754e470a NAME "LongOs boot CD" TYPE SHA1)
     string(SUBSTRING "${_bootcd_disk}" 0 8 _bootcd_signature)
     set(_bootcd_hybrid_mbr)
     set(BOOTCD_HYBRID_DEPENDS native-mkdiskimg)
@@ -193,7 +193,7 @@ if(DEFINED EFI_PLATFORM_ID)
         list(APPEND BOOTCD_HYBRID_DEPENDS biosisombr)
     endif()
     set(BOOTCD_HYBRID_COMMAND
-        COMMAND native-mkdiskimg -cd ${REACTOS_BINARY_DIR}/LiberNT.iso ${_bootcd_hybrid_mbr} -signature ${_bootcd_signature} -diskid ${_bootcd_disk})
+        COMMAND native-mkdiskimg -cd ${REACTOS_BINARY_DIR}/LongOs.iso ${_bootcd_hybrid_mbr} -signature ${_bootcd_signature} -diskid ${_bootcd_disk})
 endif()
 
 
@@ -376,7 +376,7 @@ endif()
 add_custom_target(liberntiso ALL
     COMMAND ${_bootcd_list_command}
     ${_bootcd_wim_command}
-    COMMAND native-mkisofs -quiet -o ${REACTOS_BINARY_DIR}/LiberNT.iso
+    COMMAND native-mkisofs -quiet -o ${REACTOS_BINARY_DIR}/LongOs.iso
         ${ISO_COMMON_OPTIONS} ${ISO_BOOT_OPTIONS} ${ISO_BOOT_FILES_OPTIONS} ${ISO_LAYOUT_OPTIONS}
         -path-list ${CMAKE_CURRENT_BINARY_DIR}/bootcd.effective.lst
     ${BOOTCD_HYBRID_COMMAND}
@@ -384,7 +384,7 @@ add_custom_target(liberntiso ALL
     VERBATIM)
 string(ASCII 27 _escape)
 add_custom_target(bootcd
-    COMMAND ${CMAKE_COMMAND} -E echo "${_escape}[33mWarning bootcd is deprecated as ninja liberntiso now builds LiberNT.iso${_escape}[0m"
+    COMMAND ${CMAKE_COMMAND} -E echo "${_escape}[33mWarning bootcd is deprecated as ninja liberntiso now builds LongOs.iso${_escape}[0m"
     VERBATIM)
 add_dependencies(bootcd liberntiso)
 if(_bootcd_wim_command)
@@ -400,9 +400,9 @@ file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/preinstall.cmake.lst "")
 set(_preinstall_boot_partition_file ${CMAKE_CURRENT_BINARY_DIR}/partition.boot.fat)
 set(_preinstall_system_partition_file ${CMAKE_CURRENT_BINARY_DIR}/partition.ntfs)
 set(_preinstall_vhd_partition_file ${CMAKE_CURRENT_BINARY_DIR}/partition.vhd.ntfs)
-set(_preinstall_image_file ${REACTOS_BINARY_DIR}/LiberNT.img)
-set(_preinstall_vhd_file ${REACTOS_BINARY_DIR}/LiberNT.vhd)
-set(_preinstall_vhdx_file ${REACTOS_BINARY_DIR}/LiberNT.vhdx)
+set(_preinstall_image_file ${REACTOS_BINARY_DIR}/LongOs.img)
+set(_preinstall_vhd_file ${REACTOS_BINARY_DIR}/LongOs.vhd)
+set(_preinstall_vhdx_file ${REACTOS_BINARY_DIR}/LongOs.vhdx)
 # Keep ROSBOOT as an active MBR ESP. UEFI discovers it by type, while the BIOS
 # MBR follows the active flag and loads its FAT32 boot sector. The Raspberry Pi
 # 1-3 boot ROM only scans for FAT MBR ids and skips 0xEF, so the Raspberry Pi
@@ -595,7 +595,7 @@ if(SPACEMIT_K1_SUPPORT)
         -at ${SPACEMIT_K1_FSBL_BACKUP_SECTOR})
     set(_preinstall_boot_partition_fs fat32)
     list(APPEND _liberntimg_boot_partition_args -name bootfs)
-    list(APPEND _liberntimg_system_partition_args -name ReactOS)
+    list(APPEND _liberntimg_system_partition_args -name LongOs)
     list(APPEND _preinstall_boot_partition_files
         -add ${SPACEMIT_K1_UBOOT_ENV} env_k1-x.txt
         -add ${SPACEMIT_K1_BOOT_SCRIPT} boot.scr
@@ -616,9 +616,9 @@ if(STARFIVE_JH7110_SUPPORT)
     list(APPEND _preinstall_partition_deps ${STARFIVE_JH7110_DTB} ${STARFIVE_JH7110_UENV})
 endif()
 macro(libernt_standard_disk_ids)
-    string(UUID _standard_disk NAMESPACE 354fa6e5-5e45-49af-91bf-1fd2754e470a NAME "LiberNT standard disk" TYPE SHA1)
+    string(UUID _standard_disk NAMESPACE 354fa6e5-5e45-49af-91bf-1fd2754e470a NAME "LongOs standard disk" TYPE SHA1)
     libernt_standard_disk_signature(_standard_signature)
-    string(UUID _standard_system NAMESPACE 354fa6e5-5e45-49af-91bf-1fd2754e470a NAME "LiberNT standard system partition" TYPE SHA1)
+    string(UUID _standard_system NAMESPACE 354fa6e5-5e45-49af-91bf-1fd2754e470a NAME "LongOs standard system partition" TYPE SHA1)
     if(";${_liberntimg_mbr_args};" MATCHES ";-gpt;")
         list(APPEND _liberntimg_mbr_args -diskid ${_standard_disk})
         list(APPEND _liberntimg_system_partition_args -id ${_standard_system})
@@ -641,7 +641,7 @@ if(BOOTLOADER_OFW)
         -add ${REACTOS_BINARY_DIR}/bootloader/image/standard/BCD Boot/BCD)
     list(APPEND _preinstall_partition_deps bootmgrppc bootloaderstandardbcd)
     libernt_standard_disk_ids()
-    # TODO: boot the PowerPC boot CD; bootmgr reads no ISO 9660 and LiberNT.iso carries no BCD
+    # TODO: boot the PowerPC boot CD; bootmgr reads no ISO 9660 and LongOs.iso carries no BCD
 endif()
 if((ARCH STREQUAL "i386" OR ARCH STREQUAL "amd64") AND NOT MSVC)
     set(_preinstall_boot_partition_fs fat32)
@@ -662,14 +662,14 @@ if(DEFINED EFI_PLATFORM_ID)
     list(APPEND _preinstall_partition_deps ${_uefi_loader})
     if(BOOTLOADER_UEFI)
         list(APPEND _preinstall_boot_partition_files
-            -mkdir EFI/LiberNT
-            -mkdir EFI/LiberNT/Boot
-            -add $<TARGET_FILE:bootmgfw> EFI/LiberNT/Boot/bootmgfw.efi
-            -add ${REACTOS_BINARY_DIR}/bootloader/image/standard/BCD EFI/LiberNT/Boot/BCD)
+            -mkdir EFI/LongOs
+            -mkdir EFI/LongOs/Boot
+            -add $<TARGET_FILE:bootmgfw> EFI/LongOs/Boot/bootmgfw.efi
+            -add ${REACTOS_BINARY_DIR}/bootloader/image/standard/BCD EFI/LongOs/Boot/BCD)
         list(APPEND _preinstall_partition_deps bootloaderstandardbcd)
         if((BOOTLOADER_HTTP_BOOT AND BOOTLOADER_HTTP_BOOT_URL) OR BOOTLOADER_HTTP_IMAGE_URL)
             list(APPEND _preinstall_boot_partition_files
-                -add $<TARGET_FILE:winload> EFI/LiberNT/Boot/winload.efi)
+                -add $<TARGET_FILE:winload> EFI/LongOs/Boot/winload.efi)
             list(APPEND _preinstall_partition_deps winload)
         endif()
         libernt_standard_disk_ids()
@@ -942,16 +942,16 @@ if(NINTENDO_SWITCH_SUPPORT)
             -mkdir switchroot/libernt
             -mkdir EFI
             -mkdir EFI/BOOT
-            -mkdir EFI/LiberNT
-            -mkdir EFI/LiberNT/Boot
+            -mkdir EFI/LongOs
+            -mkdir EFI/LongOs/Boot
             -add ${NINTENDO_SWITCH_HEKATE_INI} bootloader/ini/libernt.ini
             -add ${NINTENDO_SWITCH_BL33} switchroot/libernt/bl33.bin
             -add ${NINTENDO_SWITCH_BOOT_SCRIPT} switchroot/libernt/boot.scr
             -add ${NINTENDO_SWITCH_BOOT_SCRIPT_SOURCE} switchroot/libernt/boot.cmd
             -add ${NINTENDO_SWITCH_README} switchroot/libernt/README.txt
             -add $<TARGET_FILE:bootmgfw> EFI/BOOT/BOOTAA64.EFI
-            -add $<TARGET_FILE:winload> EFI/LiberNT/Boot/winload.efi
-            -add ${_switch_media_dir}/BCD EFI/LiberNT/Boot/BCD
+            -add $<TARGET_FILE:winload> EFI/LongOs/Boot/winload.efi
+            -add ${_switch_media_dir}/BCD EFI/LongOs/Boot/BCD
             -add ${_switch_media_dir}/boot.wim boot.wim
         COMMAND native-mkdiskimg
             -o ${_switch_sd_image_file}
