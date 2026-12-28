@@ -43,6 +43,7 @@ jobs:
             build: debug
           - compiler: clang
             arch: arm
+            profile: profile_raspberry3
             build: debug
           - compiler: clang
             arch: riscv64
