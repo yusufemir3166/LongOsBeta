@@ -1,17 +1,15 @@
 disable_overscan=1
 
 [pi3]
-force_turbo=1
+# Use the firmware's default clocking; avoid forcing an overclock during UEFI startup.
 device_tree_address=0x1f0000
 device_tree_end=0x200000
 device_tree=bcm2710-rpi-3-b.dtb
 armstub=RPI3_EFI.fd
-arm_freq=1200
-arm_freq_min=1000
-# Keep a 1080p HDMI boot mode when the display EDID cannot be read.
+# Use a conservative display mode while bringing up the Pi 3 UEFI GOP.
 hdmi_force_hotplug=1
-hdmi_group=1
-hdmi_mode=16
+hdmi_group=2
+hdmi_mode=9
 
 [pi3+]
 force_turbo=1
